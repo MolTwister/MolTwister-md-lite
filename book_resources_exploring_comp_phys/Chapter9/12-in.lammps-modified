@@ -1,0 +1,43 @@
+units           real
+atom_style      full
+boundary        p p p
+
+read_data       data.water_graphene # CHANGE HERE!!!
+
+# --- Force field ---
+pair_style      hybrid lj/cut/coul/long 10.0
+bond_style      hybrid harmonic
+angle_style     hybrid harmonic
+
+pair_modify     mix arithmetic
+kspace_style    ewald 1.0e-4
+
+include         water_graphene.fflammps # CHANGE HERE!!!
+
+# Freeze surface atoms (ADD THIS!!!)
+group           graphene type 4 5 # C1=4, C2=5
+velocity        graphene set 0.0 0.0 0.0
+fix             freeze graphene setforce 0.0 0.0 0.0
+
+# --- Initial velocities & thermostat (NVT) ---
+timestep        1.0  # 1 fs in real units
+
+velocity        all create 298.0 4928459 mom yes rot yes dist gaussian
+
+group           mobile subtract all graphene # ADD THIS!!!
+fix             nvt mobile nvt temp 298.0 298.0 100.0 # CHANGE HERE!!!
+
+# --- Output ---
+thermo          500
+thermo_style    custom step temp etotal press pe ke
+
+# --- Trajectory output ---
+dump            d1 all custom 100 water_graphene.lammpstrj id type x y z # CHANGE HERE!!!
+dump_modify     d1 sort id
+
+# --- Run ---
+run             1000000
+
+unfix           nvt
+unfix           freeze # ADD THIS!!!
+

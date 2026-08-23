@@ -1,0 +1,55 @@
+&CONTROL
+  calculation   = 'md'
+  restart_mode  = 'from_scratch'
+  prefix        = 'h2o_bomd'
+  pseudo_dir    = './pseudo'
+  outdir        = './out'
+  tprnfor       = .true.
+  tstress       = .true.
+  nstep         = 200          ! number of MD steps
+  dt            = 20.0         ! MD timestep in Ry a.u. (see QE docs)
+  iprint        = 1            ! write trajectory every iprint MD steps
+  verbosity     = 'high'
+/
+
+&SYSTEM
+  ibrav     = 0
+  nat       = 60             ! 20 waters -> 60 atoms
+  ntyp      = 2               ! O and H
+  ecutwfc   = 60.0            ! adjust to your pseudopotentials
+  ecutrho   = 480.0           ! typical for USPP/PAW; adjust if NC
+  occupations = 'fixed'
+  nbnd      = 100
+  ! For liquid water you usually want no symmetry:
+  nosym     = .true.
+  noinv     = .true.
+/
+
+&ELECTRONS
+  conv_thr        = 1.0d-6
+  electron_maxstep= 150
+  mixing_beta     = 0.3
+/
+
+&IONS
+  ion_dynamics     = 'verlet'
+  ion_temperature  = 'svr'     ! stochastic velocity rescaling thermostat
+  tempw            = 298.0     ! target T in K
+  nraise           = 10        ! thermostat characteristic time ~ nraise*dt
+  refold_pos       = .true.    ! keep atoms inside the cell
+/
+
+ATOMIC_SPECIES
+  O  15.999  O.pbe-n-rrkjus_psl.1.0.0.UPF
+  H   1.008  H.pbe-rrkjus_psl.1.0.0.UPF
+
+CELL_PARAMETERS angstrom
+  8.4 0.0 0.0
+  0.0 8.4 0.0
+  0.0 0.0 8.4
+
+ATOMIC_POSITIONS angstrom
+  ! Atomic positions
+
+K_POINTS gamma
+

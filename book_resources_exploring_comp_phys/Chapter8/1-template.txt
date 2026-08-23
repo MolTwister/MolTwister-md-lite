@@ -1,0 +1,13 @@
+molecule_inline
+H     {pos}        0.000        0.000
+O     1.809        0.000        0.000
+H     2.262        0.000        1.751
+EOF
+basis = "6-31Gss"
+scf.convergence_threshold = 1e-2
+scf.force_unrestricted = 0
+spin_polarization = 0
+charge = 0
+{initdens}
+run "HF"
+

@@ -1,0 +1,9 @@
+tolerance 2.0
+filetype pdb
+output water_box.pdb
+
+structure single_water.pdb
+  number 20
+  inside box 0.5 0.5 0.5 7.9 7.9 7.9
+end structure
+

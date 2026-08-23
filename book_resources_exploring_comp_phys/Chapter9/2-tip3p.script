@@ -1,0 +1,14 @@
+mod mass name Hw1 to 1.00784;
+mod mass name Hw2 to 1.00784;
+mod mass name Ow to 15.999;
+
+mod charge name Hw1 to 0.415;
+mod charge name Hw2 to 0.415;
+mod charge name Ow to -0.83;
+
+add mdbond Ow Hw1 Harm all_r_less_than 1.1 1882.8 0.9572;
+add mdbond Ow Hw2 Harm all_r_less_than 1.1 1882.8 0.9572;
+add mdangle Hw1 Ow Hw2 Harm all_r_less_than 1.1 230.12 104.52;
+
+add mdnonbonded Ow Ow LJ 0.426768 3.188;
+

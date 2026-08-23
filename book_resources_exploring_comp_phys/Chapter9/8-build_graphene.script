@@ -1,0 +1,41 @@
+// Build first graphene ring
+add atom C1 at 0 0 0;
+add atom C2 at 0 0 1.42;
+add atom C1 from bond 0 1 angle 120 0 dist 1.42;
+add atom C2 from angle 0 1 2 angle 120 0 dist 1.42;
+add atom C1 from angle 1 2 3 angle 120 0 dist 1.42;
+add atom C2 from angle 2 3 4 angle 120 0 dist 1.42;
+
+// Make copies of ring along y
+sel all;
+copy sel 1 9 1 0 2.459 0;
+autoscale;
+sel none;
+
+// Delete atoms that overlap after copy
+measure overlap 0.2 sel;
+del sel;
+
+// Make copies of all ring along z
+sel all;
+copy sel 1 1 6 0 0 4.26;
+
+// Center graphene sheet in x and z. Put x at water slab edge
+mod atompos all geomcent -16 0 0;
+
+// Take note of PBC prior to making graphene sheet periodic
+measure pbc;
+
+// Remove carbons to ensure periodic tiling
+sel none;
+sel all within y>11;
+sel all within z>12;
+del sel;
+
+// Set PBC
+mod userdefpbc -18.0000 -12.0000 -11.0658 11.0658 -12.0700 12.0700;
+set userdefpbc on;
+
+// Generate bonds
+genbonds;
+

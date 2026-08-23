@@ -1,0 +1,9 @@
+tolerance 2.0
+filetype pdb
+output water_box.pdb
+
+structure single_water.pdb
+  number 401
+  inside box -14.0 -9.0 -9.0  14.0 9.0 9.0
+end structure
+

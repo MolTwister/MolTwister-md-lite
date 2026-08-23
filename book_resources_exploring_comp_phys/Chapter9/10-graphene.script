@@ -1,0 +1,7 @@
+mod mass name C1 to 12.011;
+mod mass name C2 to 12.011;
+
+add mdnonbonded C1 C1 LJ 0.29288 3.55;
+add mdnonbonded C2 C2 LJ 0.29288 3.55;
+add mdnonbonded C1 C2 LJ 0.29288 3.55;
+
